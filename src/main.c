@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <fcntl.h>
 
 
 #define MAX_COMMAND_LENGTH 1024
@@ -31,6 +32,77 @@ void parse_command(char *command, char *argv[])
 
 
     argv[index] = NULL;
+}
+
+// I/O Redirection
+
+void handle_redirection(char *argv[])
+{
+    for(int i = 0 ; argv[i] != NULL ; i++)
+    {
+        if(strcmp(argv[i], ">") == 0)
+        {
+            int fd = open(argv[i+1] , O_WRONLY | O_RDONLY | O_TRUNC , 0644) ;
+
+            if (fd < 0)
+            {
+                perror("open");
+                exit(EXIT_FAILURE);
+            }
+
+            if(fd == 0)
+            {
+                dup2(fd,STDOUT_FILENO) ; 
+                close(fd);
+
+                argv[i] = NULL;
+                break;
+            }
+        }
+
+        if(strcmp(argv[i] ,  ">>") == 0)
+        {
+            int fd = open(argv[i+1] , O_WRONLY | O_RDONLY | O_APPEND , 0644) ;
+
+            if (fd < 0)
+            {
+                perror("open");
+                exit(EXIT_FAILURE);
+            }
+
+            if(fd == 0)
+            {
+                dup2(fd,STDOUT_FILENO) ; 
+                close(fd);
+
+                argv[i] = NULL;
+                break;
+            }
+        }
+
+         if(strcmp(argv[i], "<") == 0)
+        {
+            int fd = open(argv[i+1] ,O_RDONLY) ;
+
+            if (fd < 0)
+            {
+                perror("open");
+                exit(EXIT_FAILURE);
+            }
+
+            if(fd == 0)
+            {
+                dup2(fd,STDIN_FILENO) ; 
+                close(fd);
+
+                argv[i] = NULL;
+                break;
+            }
+        }
+
+
+    }
+
 }
 
 
@@ -183,6 +255,8 @@ int main()
         // Child Process
         if(pid == 0)
         {
+
+            handle_redirection(argv) ;
 
             execvp(argv[0], argv);
 
