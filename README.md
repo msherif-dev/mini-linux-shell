@@ -13,11 +13,11 @@ A simple Linux shell written in C.
   - cd
   - exit
   - pwd
+- I/O Redirection
 
 ## Future Features
 
 - Pipes
-- I/O Redirection
 - Background Jobs
 - Signal Handling
 
