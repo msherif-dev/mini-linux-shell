@@ -4,25 +4,52 @@ A simple Linux shell written in C.
 
 ## Implemented Features
 
-- Command loop
-- Command parsing
-- Process creation using fork()
-- Program execution using execvp()
-- Parent-child synchronization using waitpid()
-- Built-in commands:
-  - cd
-  - exit
-  - pwd
-- I/O Redirection
 
-## Future Features
+- [x] Command loop
+- [x] Command parsing
+- [x] fork() / execvp()
+- [x] Built-in commands (cd, pwd, exit)
+- [x] I/O Redirection (<, >, >>)
+- [x] Pipes (|)
+- [x] Background Jobs (&)
+- [x] Signal Handling (SIGINT, SIGCHLD)
 
-- Pipes
-- Background Jobs
-- Signal Handling
+## Planned Features
+
+- [ ] Command history
+- [ ] Arrow key navigation
+- [ ] Environment variable expansion ($HOME, $PATH)
+- [ ] Wildcard expansion (*.c)
+- [ ] Job control (jobs, fg, bg)
+- [ ] Auto-completion (Tab)
+- [ ] Configuration file (.myshellrc)
+- [ ] Command aliases
+
 
 ## Build
 
 ```bash
 gcc main.c -o myshell
+
+## System Calls Used
+
+fork()
+
+execvp()
+
+waitpid()
+
+dup2()
+
+pipe()
+
+open()
+
+close()
+
+chdir()
+
+getcwd()
+
+signal()
 
